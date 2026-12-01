@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableFloatState
 import androidx.compose.runtime.MutableState
@@ -167,20 +168,31 @@ public fun SliderPreference(
             Column {
                 summary?.invoke()
                 Row(verticalAlignment = Alignment.CenterVertically) {
+                    val sliderState = remember(valueSteps, valueRange) {
+                        SliderState(
+                            value = sliderValue,
+                            steps = valueSteps,
+                            trackRange = valueRange,
+                        )
+                    }
+                    SideEffect {
+                        if (sliderState.value != sliderValue) {
+                            sliderState.value = sliderValue
+                        }
+                    }
                     // onValueChangeFinished() may be invoked before a recomposition has
                     // happened for onValueChange(), for example in the clicking case, so make
                     // onValueChange() share the latest value to onValueChangeFinished().
                     var latestSliderValue = sliderValue
                     Slider(
-                        value = sliderValue,
+                        state = sliderState,
                         onValueChange = {
+                            sliderState.value = it
                             onSliderValueChange(it)
                             latestSliderValue = it
                         },
                         modifier = Modifier.weight(1f),
                         enabled = enabled,
-                        valueRange = valueRange,
-                        steps = valueSteps,
                         onValueChangeFinished = { onValueChange(latestSliderValue) },
                     )
                     if (valueText != null) {
