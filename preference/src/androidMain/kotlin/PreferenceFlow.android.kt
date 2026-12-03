@@ -58,7 +58,7 @@ private var SharedPreferences.preferences: Preferences
     set(value) {
         edit {
             clear()
-            for ((key, mapValue) in value.asMap()) {
+            for ([key, mapValue] in value.asMap()) {
                 when (mapValue) {
                     is Boolean -> putBoolean(key, mapValue)
                     is Int -> putInt(key, mapValue)

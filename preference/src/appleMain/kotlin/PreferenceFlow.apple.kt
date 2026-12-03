@@ -52,7 +52,7 @@ private var NSUserDefaults.preferences: Preferences
         val dictionary =
             persistentDomainForName(NSBundle.mainBundle.bundleIdentifier!!) as Map<String, Any>
         val map =
-            dictionary.mapValues { (_, value) ->
+            dictionary.mapValues { (value) ->
                 @Suppress("CAST_NEVER_SUCCEEDS")
                 when (value) {
                     is NSNumber ->
@@ -102,7 +102,7 @@ private var NSUserDefaults.preferences: Preferences
     }
     set(value) {
         val dictionary: Map<Any?, *> =
-            value.asMap().mapValues { (_, mapValue) ->
+            value.asMap().mapValues { [_, mapValue] ->
                 @Suppress("CAST_NEVER_SUCCEEDS")
                 when (mapValue) {
                     is Boolean -> mapValue as NSNumber

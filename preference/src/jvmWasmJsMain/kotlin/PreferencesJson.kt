@@ -31,7 +31,7 @@ internal object PreferencesJson {
     fun decodeFromString(string: String): Preferences =
         MapPreferences(
             buildMap {
-                for ((key, jsonValue) in Json.parseToJsonElement(string).jsonObject) {
+                for ([key, jsonValue] in Json.parseToJsonElement(string).jsonObject) {
                     val value: Any =
                         when (jsonValue) {
                             is JsonPrimitive ->

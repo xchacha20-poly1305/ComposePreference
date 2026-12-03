@@ -14,6 +14,7 @@ version = "2.2.0"
 kotlin {
     explicitApi()
     compilerOptions {
+        freeCompilerArgs.add("-Xname-based-destructuring=complete")
         optIn.add("androidx.compose.material3.ExperimentalMaterial3Api")
     }
     android {
